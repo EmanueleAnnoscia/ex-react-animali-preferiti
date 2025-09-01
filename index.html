@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I miei animali Preferiti</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+
+        const ReactApp = () => {
+            // //data
+            // const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
+            //use State
+            const [showModal, setShowModal] = React.useState(false);
+            const [animals, setAnimals] = React.useState([]);
+            const [newAnimal, setNewAnimal] = React.useState();
+            //DOM element
+            return (
+                <div>
+                    // sezione modale
+                    <button onClick={() => setShowModal(true)}>Aggiungi Animale</button>
+                    <Modal
+                        title="Aggiungi un nuovo Animale"
+                        show={showModal}
+                        onClose={() => setShowModal(false)}
+                        onConfirm={() => {
+                            if (newAnimal.trim() !== "") {
+                                setAnimals([...animals, newAnimal]);
+                                setNewAnimal("");
+                                setShowModal(false);
+                            }
+                        }}
+                        content={
+                            <input
+                                type="text"
+                                placeholder="Inserisci un Animale"
+                                value={newAnimal}
+                                onChange={(e) => setNewAnimal(e.target.value)}
+                            />
+                        }
+                    />
+
+                    <details>
+                        <summary>
+                            <strong>Animali</strong>
+                        </summary>
+                        <div>
+                            <button onClick={() => setShow(true)}></button>
+                            <section>
+                                <ul>
+                                    {animals.map((animal, index) => {
+                                        return <li key={index}>{animal}</li>
+                                    })}
+                                </ul>
+                            </section>
+                        </div>
+                    </details>
+                </div>
+            )
+        }
+
+        function Modal({
+            title,
+            content,
+            show = false,
+            onClose = () => { },
+            onConfirm = () => { }
+        }) {
+            return show && ReactDOM.createPortal(
+                <div className="modal-container">
+                    <div className="modal">
+                        <h2>{title}</h2>
+                        <p>{content}</p>
+                        <div style={{ marginTop: "20px", display: "flex", gap: "10px" }}>
+                            <button onClick={onClose}>Annulla</button>
+                            <button onClick={onConfirm}>Conferma</button>
+                        </div>
+                    </div>
+                </div>,
+                document.body
+            )
+        }
+
+
+
+    </script>
+    <script type="text/babel">
+        const { createRoot } = ReactDOM;
+
+        const elementoSpecifico = document.querySelector(".lista-animali")
+        const root = createRoot(elementoSpecifico)
+        root.render(<ReactApp />)
+    </script>
+
+</head>
+
+<body>
+    <header>
+        <h1>I miei animali Preferiti</h1>
+    </header>
+    <main>
+        <figure>
+            <img src="https://picsum.photos/400/300" alt="Immagine Casuale">
+        </figure>
+        <div class="lista-animali"></div>
+    </main>
+    <footer>
+        <p>Creato con amore da... un collega sbadato! 🐾</p>
+    </footer>
+
+</body>
+
+</html>
